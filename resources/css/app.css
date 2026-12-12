@@ -1,0 +1,299 @@
+:root {
+    --bg-canvas: #f6f1e7;
+    --bg-surface: rgba(255, 253, 249, 0.94);
+    --bg-surface-solid: #fffdf9;
+    --bg-subtle: #efe8d8;
+    --border-color: #dfd3be;
+    --text-main: #1e293b;
+    --text-muted: #57534e;
+    --role-primary: #0f766e;
+    --role-primary-dark: #115e59;
+    --role-accent: #d97706;
+    --role-soft: rgba(15, 118, 110, 0.14);
+    --card-shadow: 0 6px 20px rgba(68, 48, 20, 0.08);
+}
+
+/* MODE GELAP (DARK MODE) */
+[data-theme="dark"] {
+    --bg-canvas: #0f172a;
+    --bg-surface: rgba(30, 41, 59, 0.94);
+    --bg-surface-solid: #1e293b;
+    --bg-subtle: #273549;
+    --border-color: #334155;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* TEMA KHUSUS PERAN (ADMIN vs PENJUAL vs PELANGGAN) */
+.theme-role-customer {
+    --role-primary: #0f766e;
+    --role-primary-dark: #115e59;
+    --role-accent: #ea580c;
+    --role-soft: rgba(15, 118, 110, 0.16);
+}
+
+.theme-role-penjual {
+    --role-primary: #15803d;
+    --role-primary-dark: #166534;
+    --role-accent: #ca8a04;
+    --role-soft: rgba(21, 128, 61, 0.18);
+}
+
+.theme-role-admin {
+    --role-primary: #4338ca;
+    --role-primary-dark: #312e81;
+    --role-accent: #f59e0b;
+    --role-soft: rgba(67, 56, 202, 0.2);
+}
+
+html, body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-main);
+    overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* LATAR BELAKANG SUASANA PASAR TRADISIONAL LUKIS TANGAN */
+.app-painted-shell {
+    min-height: 100vh;
+    position: relative;
+    background-color: var(--bg-canvas);
+    background-image:
+        linear-gradient(180deg, rgba(246, 241, 231, 0.84) 0%, rgba(246, 241, 231, 0.91) 45%, rgba(246, 241, 231, 0.95) 100%),
+        url('/images/market-bg.jpg');
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center top;
+}
+
+[data-theme="dark"] .app-painted-shell {
+    background-image:
+        linear-gradient(180deg, rgba(15, 23, 42, 0.86) 0%, rgba(15, 23, 42, 0.93) 45%, rgba(15, 23, 42, 0.96) 100%),
+        url('/images/market-bg.jpg');
+}
+
+/* Mode Huruf Besar untuk Orang Tua */
+.large-text-mode {
+    font-size: 1.125rem;
+}
+.large-text-mode .small,
+.large-text-mode small {
+    font-size: 0.95rem !important;
+}
+.large-text-mode .btn {
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+    font-size: 1rem;
+}
+
+/* Pita Slogan Atas */
+.slogan-topbar {
+    background: linear-gradient(90deg, var(--role-primary-dark), var(--role-primary));
+    color: #ffffff;
+    font-size: 0.82rem;
+}
+
+/* Navbar Utama */
+.market-navbar {
+    background: var(--bg-surface);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--role-primary);
+}
+
+/* Hero Banner Pasar Tradisional Lukis Tangan */
+.market-hero {
+    background:
+        linear-gradient(100deg, rgba(17, 42, 36, 0.92) 0%, rgba(15, 118, 110, 0.82) 55%, rgba(217, 119, 6, 0.76) 100%),
+        url('/images/market-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    color: #ffffff;
+    border-radius: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+}
+
+.theme-role-admin .market-hero {
+    background:
+        linear-gradient(100deg, rgba(30, 27, 75, 0.94) 0%, rgba(67, 56, 202, 0.84) 60%, rgba(217, 119, 6, 0.76) 100%),
+        url('/images/market-bg.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.theme-role-penjual .market-hero {
+    background:
+        linear-gradient(100deg, rgba(20, 48, 29, 0.94) 0%, rgba(21, 128, 61, 0.84) 60%, rgba(202, 138, 4, 0.76) 100%),
+        url('/images/market-bg.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+/* Kartu & Komponen Adaptif Light/Dark */
+.fun-card {
+    background: var(--bg-surface);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: var(--card-shadow);
+    color: var(--text-main);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.fun-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--role-primary);
+}
+
+.subtle-box {
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+}
+
+[data-theme="dark"] .text-dark {
+    color: #f8fafc !important;
+}
+[data-theme="dark"] .text-secondary {
+    color: #94a3b8 !important;
+}
+[data-theme="dark"] .bg-light,
+[data-theme="dark"] .bg-white {
+    background-color: var(--bg-subtle) !important;
+    color: var(--text-main) !important;
+}
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+    background-color: #0f172a;
+    border-color: #475569;
+    color: #f8fafc;
+}
+[data-theme="dark"] .table {
+    --bs-table-bg: transparent;
+    --bs-table-color: #f1f5f9;
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.05);
+    border-color: #334155;
+}
+[data-theme="dark"] .table-light {
+    --bs-table-bg: #273549;
+    --bs-table-color: #f8fafc;
+}
+[data-theme="dark"] .modal-content {
+    background-color: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #475569;
+}
+[data-theme="dark"] .list-group-item {
+    background-color: transparent;
+    color: #f1f5f9;
+    border-color: #334155;
+}
+
+/* Navigasi Tab Rapi */
+.clean-nav-pills {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding: 0.35rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    scrollbar-width: none;
+}
+.clean-nav-pills::-webkit-scrollbar {
+    display: none;
+}
+
+.clean-pill-btn {
+    white-space: nowrap;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-weight: 700;
+    border-radius: 10px;
+    padding: 0.6rem 1.15rem;
+    min-height: 42px;
+    transition: all 0.15s ease;
+}
+
+.clean-pill-btn:hover {
+    background: var(--role-soft);
+    color: var(--text-main);
+}
+
+.clean-pill-btn.active {
+    background: var(--role-primary);
+    color: #ffffff;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Tombol Peran Kontras Tinggi di Mode Terang & Gelap */
+.btn-role {
+    --bs-btn-bg: var(--role-primary);
+    --bs-btn-border-color: var(--role-primary);
+    --bs-btn-color: #ffffff;
+    --bs-btn-hover-bg: var(--role-primary-dark);
+    --bs-btn-hover-border-color: var(--role-primary-dark);
+    --bs-btn-hover-color: #ffffff;
+    background-color: var(--role-primary) !important;
+    border-color: var(--role-primary) !important;
+    color: #ffffff !important;
+    font-weight: 700;
+    border-radius: 10px;
+}
+
+.btn-role:hover {
+    background-color: var(--role-primary-dark) !important;
+    border-color: var(--role-primary-dark) !important;
+    color: #ffffff !important;
+}
+
+.district-bar-track {
+    height: 12px;
+    background-color: var(--bg-subtle);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.district-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--role-primary), var(--role-accent));
+    border-radius: 999px;
+}
+
+/* Navigasi Bawah Khusus Ponsel */
+.mobile-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--bg-surface-solid);
+    border-top: 1px solid var(--border-color);
+    z-index: 1030;
+    padding: 0.35rem 0.25rem;
+}
+
+.mobile-nav-item {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.4rem 0.25rem;
+    border-radius: 8px;
+    width: 100%;
+}
+
+.mobile-nav-item.active {
+    color: var(--role-primary);
+    background: var(--role-soft);
+}
+
+@media (max-width: 767.98px) {
+    .main-wrapper {
+        padding-bottom: 5rem;
+    }
+}
