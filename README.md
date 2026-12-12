@@ -1,66 +1,146 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SIPASEM — Sistem Informasi Pemetaan Harga dan Stok Sembako Masyarakat Kota Palopo
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+> **"Buat waktu seefisien mungkin karena waktu adalah uang, uangnya? Buat belanja!"**
 
-## About Laravel
+**SIPASEM** adalah aplikasi web *full-stack* untuk memantau harga dan ketersediaan bahan pokok (sembako) secara *real-time* di seluruh kecamatan Kota Palopo. Aplikasi ini dirancang ramah bagi seluruh anggota keluarga (dilengkapi mode huruf besar dan mode gelap), menghubungkan pembeli langsung dengan pedagang lokal melalui peta interaktif dan WhatsApp, serta membantu pengawasan Harga Eceran Tertinggi (HET).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Identitas Mata Kuliah & Kelompok 3
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+* **Mata Kuliah:** Pengembangan Web
+* **Dosen Pengampu:** Abdul Malik
+* **Program Studi:** Sarjana Informatika — Universitas Mega Buana Palopo
+* **Repository GitHub:** [https://github.com/xmgxountervfp306-coder/sipasem-palopo](https://github.com/xmgxountervfp306-coder/sipasem-palopo)
 
-## Learning Laravel
+| No | Nama Mahasiswa | NIM | Peran dalam Tim | Branch Git | Tanggung Jawab Utama |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | **Afriyani Putri** | `IK2511048` | Koordinator & Lead DB | `feat/database-schema` | Desain ERD, migrasi database, seeder data Palopo, dan relasi Eloquent |
+| 2 | **Muhammad Fathir** | `IK2511019` | Lead Back-End & Integrasi | `feat/backend-integration` | Arsitektur REST API, peta *real-time* Leaflet, kalkulator keranjang hemat, integrasi Vue 3 |
+| 3 | **Nur Afiah** | `IK2511047` | Lead Auth & Security | `feat/auth-security` | Autentikasi Laravel Sanctum, manajemen *role*, rotasi token, pencabutan sesi perangkat |
+| 4 | **Nurhaerunnisa** | `IK2511017` | Lead Validasi & Pasar Murah | `feat/validation-markets` | Validasi HET, *Anomaly Guard*, laporan harga warga, jadwal operasi pasar murah |
+| 5 | **Sintha Lestari Sasa** | `IK2511034` | Lead QA, API & UI Layout | `feat/qa-ui-layout` | Pengujian otomatis PHPUnit, Postman Collection, responsivitas UI, mode gelap & aksesibilitas |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## Teknologi yang Digunakan
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+* **Back-End:** PHP 8.2+, Laravel 12, Laravel Sanctum (Token-Based Authentication & Role Abilities), SQLite/MySQL
+* **Front-End:** Vue 3 (`<script setup>`), Vite, Bootstrap 5.3, Axios (dengan *request/response interceptors*)
+* **Pemetaan & Integrasi:** Leaflet.js + OpenStreetMap, Geolocation GPS API, Deep-Link Google Maps & WhatsApp API
+* **Pengujian & Dokumentasi:** PHPUnit (`Feature` & `Unit` Test), Postman Collection v2.1
 
-## Laravel Sponsors
+---
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Fitur Utama Sistem
 
-### Premium Partners
+1. **Multi-Role Access Control (`masyarakat`, `penjual`, `admin`):**
+   * **Masyarakat / Warga:** Cek perbandingan harga antar-toko dan antar-kecamatan, grafik tren harga 6 bulan terakhir, kalkulator keranjang belanja paling hemat, rute Google Maps, pesan langsung ke penjual via Web/WhatsApp, serta lapor harga lapangan.
+   * **Mitra Penjual:** Kelola profil toko, tandai koordinat toko langsung di peta interaktif, perbarui harga & stok harian, serta terima pesanan pelanggan.
+   * **Admin Palopo:** Validasi (ACC) profil & titik peta toko baru, kelola pengajuan admin baru, publikasi jadwal operasi pasar murah, kirim pengumuman resmi, pantau *Audit Trail*, dan ekspor laporan CSV.
+2. **Anomaly Guard & Keamanan Server:**
+   * Pemblokiran otomatis input harga tidak wajar yang menyimpang ekstrem dari HET, pembatasan percobaan login (*rate limiting*), pencabutan sesi perangkat lain, dan pencatatan aktivitas keamanan di `storage/logs/sipasem_audit.jsonl`.
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+---
 
-## Contributing
+## Diagram Entity Relationship (ERD)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```mermaid
+erDiagram
+    USERS ||--o| STORES : "memiliki"
+    USERS ||--o{ PRICE_REPORTS : "melaporkan"
+    USERS ||--o{ ADMIN_REQUESTS : "mengajukan"
+    CATEGORIES ||--o{ COMMODITIES : "mengelompokkan"
+    STORES ||--o{ STORE_STOCKS : "menyediakan"
+    COMMODITIES ||--o{ STORE_STOCKS : "tercatat_pada"
+    STORE_STOCKS ||--o{ PRICE_REPORTS : "divalidasi_lewat"
+    STORES ||--o{ INQUIRIES : "menerima"
 
-## Code of Conduct
+    USERS {
+        int id PK
+        string name
+        string email
+        string password
+        string role
+    }
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+    STORES {
+        int id PK
+        int user_id FK
+        string name
+        string district
+        string address
+        string phone
+        string operating_hours
+        decimal latitude
+        decimal longitude
+        string status
+    }
 
-## Security Vulnerabilities
+    CATEGORIES {
+        int id PK
+        string name
+    }
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+    COMMODITIES {
+        int id PK
+        int category_id FK
+        string name
+        string unit
+        int het_price
+    }
 
-## License
+    STORE_STOCKS {
+        int id PK
+        int store_id FK
+        int commodity_id FK
+        int price
+        int stock_qty
+        string validation_status
+    }
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+    PRICE_REPORTS {
+        int id PK
+        int store_stock_id FK
+        int user_id FK
+        int reported_price
+        boolean is_stock_available
+        string notes
+    }
+
+    INQUIRIES {
+        int id PK
+        int store_id FK
+        string buyer_name
+        string buyer_phone
+        string delivery_method
+        string payment_method
+        text items_summary
+        int total_estimate
+    }
+
+    CHEAP_MARKETS {
+        int id PK
+        string title
+        date event_date
+        string operational_hours
+        string location_name
+        string address
+    }
+
+    ANNOUNCEMENTS {
+        int id PK
+        string title
+        text message
+        string target_role
+        string priority
+    }
+
+    ADMIN_REQUESTS {
+        int id PK
+        int user_id FK
+        string unit_kerja
+        string phone
+        text reason
+        string status
+    }

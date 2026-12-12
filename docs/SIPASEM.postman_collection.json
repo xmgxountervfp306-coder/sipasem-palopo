@@ -1,0 +1,249 @@
+{
+  "info": {
+    "name": "SIPASEM Palopo API Collection (Kelompok 3)",
+    "_postman_id": "a9c4b1e2-8f31-4c22-9b10-2026sipasem03",
+    "description": "Koleksi pengujian REST API aplikasi SIPASEM (Sistem Informasi Pemetaan Harga dan Stok Sembako Masyarakat Kota Palopo) mencakup skenario sukses dan gagal.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000/api",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Auth - Login Admin Palopo (Sukses 200)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code adalah 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "const jsonData = pm.response.json();",
+              "const token = jsonData.access_token || jsonData.token || (jsonData.data && jsonData.data.token);",
+              "if (token) {",
+              "    pm.collectionVariables.set('token', token);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"email\": \"admin@sipasem.palopo.go.id\",\n    \"password\": \"password\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/login",
+          "host": ["{{base_url}}"],
+          "path": ["login"]
+        }
+      }
+    },
+    {
+      "name": "2. Auth - Login Password Salah (Gagal 401/422)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Login gagal ditolak server (401 atau 422)', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([401, 422]);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"email\": \"admin@sipasem.palopo.go.id\",\n    \"password\": \"salah_password_123\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/login",
+          "host": ["{{base_url}}"],
+          "path": ["login"]
+        }
+      }
+    },
+    {
+      "name": "3. Publik - Daftar Harga Sembako Palopo (Sukses 200)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Berhasil memuat daftar stok sembako', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": {
+          "raw": "{{base_url}}/stocks",
+          "host": ["{{base_url}}"],
+          "path": ["stocks"]
+        }
+      }
+    },
+    {
+      "name": "4. Publik - Peta & Jarak Toko GPS Palopo (Sukses 200)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": {
+          "raw": "{{base_url}}/stores?lat=-2.9925&lng=120.1969",
+          "host": ["{{base_url}}"],
+          "path": ["stores"],
+          "query": [
+            { "key": "lat", "value": "-2.9925" },
+            { "key": "lng", "value": "120.1969" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "5. Publik - Analisis Perbandingan Harga Bulanan (Sukses 200)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": {
+          "raw": "{{base_url}}/monthly-prices?commodity_id=1",
+          "host": ["{{base_url}}"],
+          "path": ["monthly-prices"],
+          "query": [{ "key": "commodity_id", "value": "1" }]
+        }
+      }
+    },
+    {
+      "name": "6. Anomaly Guard - Harga Sesuai HET (Sukses 200)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Harga normal diterima Anomaly Guard', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"commodity_name\": \"Beras Medium SPHP\",\n    \"het\": 12500,\n    \"price\": 12400\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/prices/validate-guard",
+          "host": ["{{base_url}}"],
+          "path": ["prices", "validate-guard"]
+        }
+      }
+    },
+    {
+      "name": "7. Anomaly Guard - Blokir Harga Ekstrem (Gagal 422)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Harga tidak wajar diblokir dengan status 422', function () {",
+              "    pm.response.to.have.status(422);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"commodity_name\": \"Beras Medium SPHP\",\n    \"het\": 12500,\n    \"price\": 1250000\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/prices/validate-guard",
+          "host": ["{{base_url}}"],
+          "path": ["prices", "validate-guard"]
+        }
+      }
+    },
+    {
+      "name": "8. Keamanan - Akses Endpoint Admin Tanpa Token (Gagal 401)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Akses tanpa token ditolak 401 Unauthenticated', function () {",
+              "    pm.response.to.have.status(401);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": {
+          "raw": "{{base_url}}/admin/audit-logs",
+          "host": ["{{base_url}}"],
+          "path": ["admin", "audit-logs"]
+        }
+      }
+    },
+    {
+      "name": "9. Admin - Ambil Log Audit Trail (Sukses 200)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/admin/audit-logs",
+          "host": ["{{base_url}}"],
+          "path": ["admin", "audit-logs"]
+        }
+      }
+    }
+  ]
+}
