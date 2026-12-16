@@ -14,5 +14,5 @@ RUN npm install && npm run build
 
 RUN mkdir -p database && touch database/database.sqlite
 
-EXPOSE 8000
-CMD php artisan migrate --force --seed && php artisan serve --host=0.0.0.0 --port=${PORT:-8000}
+EEXPOSE 7860
+CMD php artisan migrate --force --seed && php artisan serve --host=0.0.0.0 --port=7860
