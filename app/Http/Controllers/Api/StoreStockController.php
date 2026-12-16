@@ -66,7 +66,13 @@ class StoreStockController extends Controller
             'price' => ['required', 'integer', 'min:500', 'max:10000000'],
             'stock_qty' => ['required', 'integer', 'min:0', 'max:100000'],
         ]);
+        $commodity = \App\Models\Commodity::findOrFail($data['commodity_id']);
 
+        if ($commodity->het_price > 0 && $data['price'] > ($commodity->het_price * 1.5)) {
+        return response()->json([
+            'message' => "Harga Rp {$data['price']} melebihi batas kewajaran HET (Rp {$commodity->het_price})."
+        ], 422);
+        }
         $stock = StoreStock::updateOrCreate(
             ['store_id' => $store->id, 'commodity_id' => $data['commodity_id']],
             [
